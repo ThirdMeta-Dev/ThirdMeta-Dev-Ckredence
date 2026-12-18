@@ -1,12 +1,12 @@
+import { SectionTitle } from "./SectionTitle.jsx";
 import { useEffect, useRef, useState } from "react";
 import data from "./content.json";
+import Home, { Evidence, NextStepsClassic, PeopleHeading, PeopleWide, Routes, SafetyClassic, Story, Voices } from "./Home.jsx";
 import articles from "./articles.json";
-import { Header, Hero, Highlights, Icon, Action, Label, site } from "./ui.jsx";
+import { Header, Hero, Highlights, Icon, Action, Label, Roll, site } from "./ui.jsx";
 import {
   Community,
   Faq,
-  Reviews,
-  Support,
   Footer,
 } from "./Investor.jsx";
 
@@ -20,7 +20,7 @@ function Services() {
   return (
     <section id="services" className="section wrap">
       <div className="section-head">
-        <h2>Investment services</h2>
+        <SectionTitle>Investment services</SectionTitle>
         <span className="heading-aside">Our services</span>
       </div>
       <div className="services-grid">
@@ -33,7 +33,7 @@ function Services() {
             >
               <h3>{s.title}</h3>
               <span className="card-link-label" aria-hidden="true">
-                Know more <Icon name="external" size={12} />
+                <Roll>Know more</Roll> <Icon name="external" size={12} />
               </span>
               <span className="round-icon">
                 <Icon name="external" size={16} />
@@ -60,7 +60,7 @@ function Services() {
                 href={s.link}
                 aria-label={"Know more about " + s.title}
               >
-                Know more <Icon name="external" size={14} />
+                <Roll>Know more</Roll> <Icon name="external" size={14} />
               </a>
             </div>
           </article>
@@ -178,7 +178,7 @@ function Strategies() {
           <header className="approach-heading" ref={heading}>
             <div className="approach-intro">
               <Label>Portfolio Management Services</Label>
-              <h2 id="approaches-heading">PMS investment approaches</h2>
+              <SectionTitle id="approaches-heading">PMS investment approaches</SectionTitle>
             </div>
             <nav className="tabs" aria-label="Investment approaches">
               {data.strategies.map((item, i) => (
@@ -207,7 +207,6 @@ function Strategies() {
           ))}
         </div>
       </div>
-      <Statistics />
     </section>
   );
 }
@@ -233,9 +232,12 @@ function Manager() {
     <section className="manager-section" id="fund-manager">
       <div className="wrap manager">
         <div>
-          <Label>Desk of Fund Manager</Label>
-          <h2>Kartik Mehta</h2>
-          <span className="experience">22+ years of experience</span>
+          <PeopleHeading />
+          <h3>Kartik Mehta</h3>
+          <div className="experience">
+            <span>Desk of Fund Manager</span>
+            <span>22+ years of experience</span>
+          </div>
           <p>
             Read the fund manager’s monthly perspective on the markets and current
             portfolio holdings.
@@ -257,11 +259,11 @@ function MobileApp() {
   return (
     <section className="section wrap" id="app">
       <Label>Mutual Fund App</Label>
-      <h2>
+      <SectionTitle>
         Manage your mutual funds
         <br />
         from your phone.
-      </h2>
+      </SectionTitle>
       <div className="app-grid">
         <div className="screen-card">
           <h3>Ckredence Mutual Funds App</h3>
@@ -345,9 +347,9 @@ function Blogs() {
       <header className="market-header">
         <div>
           <Label>Blogs</Label>
-          <h2 id="blogs-title">Latest market insights</h2>
+          <SectionTitle id="blogs-title">Latest market insights</SectionTitle>
         </div>
-        <a className="text-link" href={site + "/our-resources"}>View all blogs <Icon name="external" size={16} /></a>
+        <a className="text-link" href={site + "/our-resources"}><Roll>View all blogs</Roll> <Icon name="external" size={16} /></a>
       </header>
 
       <div className="market-editions">
@@ -367,18 +369,17 @@ function Blogs() {
             ) : (
               <img className="market-cover" src={lead.image} alt="" />
             )}
-            <a className="action" href={lead.url} aria-label={`Read article: ${lead.title}`}>Read article <Icon name="arrow" size={16} /></a>
+            <a className="action" href={lead.url} aria-label={`Read article: ${lead.title}`}><Roll>Read article</Roll> <Icon name="arrow" size={16} /></a>
           </div>
         </article>
 
         <section className="market-archive" ref={archive} aria-labelledby="earlier-articles">
           <h3 id="earlier-articles">Earlier articles</h3>
           <ul>
-            {earlier.map((story, index) => (
+            {earlier.map((story) => (
               <li key={story.url} data-open={openStory === story.url}>
                 <a className="market-entry" href={story.url}
                   aria-label={`Read article: ${story.title}`}
-                  aria-describedby={openStory === story.url && story.summary ? `market-summary-${index}` : undefined}
                   onPointerEnter={event => {
                     if (event.pointerType !== "mouse") return;
                     clearTimeout(hoverTimer.current);
@@ -414,8 +415,7 @@ function Blogs() {
                       <h4>{story.title}</h4>
                       <div className="market-preview" aria-hidden={openStory !== story.url}>
                         <div className="market-preview-body">
-                          {story.summary && <p id={`market-summary-${index}`}>{story.summary}</p>}
-                          <span className="action">Read article <Icon name="arrow" size={16} /></span>
+                          <span className="action"><Roll>Read article</Roll> <Icon name="arrow" size={16} /></span>
                           <img className="market-mobile-cover" src={story.image} loading="lazy" alt="" width="640" height="358" />
                         </div>
                       </div>
@@ -437,7 +437,7 @@ function Awards() {
   return (
     <section className="section wrap" id="awards" aria-labelledby="awards-title">
       <Label>A journey of 35 years</Label>
-      <h2 id="awards-title">Achievements &amp; awards</h2>
+      <SectionTitle id="awards-title">Achievements &amp; awards</SectionTitle>
       <div className="recognition-layout">
         <article className="recognition-feature">
           <p className="recognition-kicker">PMS rankings in India</p>
@@ -466,26 +466,20 @@ function Awards() {
   );
 }
 export default function App() {
-  return (
-    <>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Highlights />
-        <Services />
-        <Strategies />
-        <Manager />
-        <MobileApp />
-        <Blogs />
-        <Awards />
-        <Community />
-        <Faq />
-        <Reviews />
-      </main>
-      <div className="page-close">
-        <Support />
-        <Footer />
-      </div>
-    </>
-  );
+  return <Home originals={{
+    header: <Header />,
+    top: <><Hero /><Highlights /></>,
+    trust: <Statistics />,
+    "we-hear": <Voices />,
+    routes: Routes,
+    evidence: <Evidence classic />,
+    people: <PeopleWide><Manager /></PeopleWide>,
+    "since-1987": Story,
+    safety: SafetyClassic,
+    insights: <Blogs />,
+    questions: <Faq />,
+    "talk-to-us": NextStepsClassic,
+    clients: <><MobileApp /><Community /></>,
+    footer: <div className="page-close"><Footer /></div>,
+  }} />;
 }

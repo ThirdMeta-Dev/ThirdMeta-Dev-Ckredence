@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="#f3f9fc" color="#4199c8">
+  <defs>
+    <path id="seal" d="M191 100
+      C190.5 109.5 196.8 115.3 194.7 125.4 S183.1 137 178.8 145.5
+      C173.6 153.5 176.2 161.7 169.3 169.3 S153.5 173.6 145.5 178.8
+      C137 183.1 135.1 191.5 125.4 194.7 S109.5 190.5 100 191
+      C90.5 190.5 84.7 196.8 74.6 194.7 S63 183.1 54.5 178.8
+      C46.5 173.6 38.3 176.2 30.7 169.3 S26.4 153.5 21.2 145.5
+      C16.9 137 8.5 135.1 5.3 125.4 S9.5 109.5 9 100
+      C9.5 90.5 3.2 84.7 5.3 74.6 S16.9 63 21.2 54.5
+      C26.4 46.5 23.8 38.3 30.7 30.7 S46.5 26.4 54.5 21.2
+      C63 16.9 64.9 8.5 74.6 5.3 S90.5 9.5 100 9
+      C109.5 9.5 115.3 3.2 125.4 5.3 S137 16.9 145.5 21.2
+      C153.5 26.4 161.7 23.8 169.3 30.7 S173.6 46.5 178.8 54.5
+      C183.1 63 191.5 64.9 194.7 74.6 S190.5 90.5 191 100Z"/>
+    <path id="star" d="M0-8 2.2-2.6 8-2.4 3.5 1.4 5 7 0 3.9-5 7-3.5 1.4-8-2.4-2.2-2.6Z"/>
+    <path id="leaves" d="M31 100Q22 96 22 84Q30 89 31 100M31 100Q32 89 41 85Q39 96 31 100"/>
+    <g id="branch">
+      <path d="M112 175C96 166 84 171 65.5 159.8A69 69 0 0 1 47 56"
+        fill="none" stroke="#17688f" stroke-width="1.2"/>
+      <use href="#leaves" transform="rotate(-77 100 100)"/>
+      <use href="#leaves" transform="rotate(-63 100 100)"/>
+      <use href="#leaves" transform="rotate(-49 100 100)"/>
+      <use href="#leaves" transform="rotate(-35 100 100)"/>
+      <use href="#leaves" transform="rotate(-21 100 100)"/>
+      <use href="#leaves" transform="rotate(-7 100 100)"/>
+      <use href="#leaves" transform="rotate(7 100 100)"/>
+      <use href="#leaves" transform="rotate(21 100 100)"/>
+      <path d="M43 61Q46 49 60 45Q54 57 43 61"/>
+    </g>
+  </defs>
+  <g id="medal">
+    <use href="#seal" stroke="currentColor" stroke-width="2.5"/>
+    <use href="#seal" transform="translate(6 6) scale(.94)" fill="none" stroke="currentColor" stroke-opacity=".6"/>
+    <g fill="#17688f">
+      <use href="#branch"/>
+      <use href="#branch" transform="translate(200 0) scale(-1 1)"/>
+      <use href="#star" transform="translate(70 38) scale(.5)"/>
+      <use href="#star" transform="translate(84 33) scale(.72)"/>
+      <use href="#star" transform="translate(100 30)"/>
+      <use href="#star" transform="translate(116 33) scale(.72)"/>
+      <use href="#star" transform="translate(130 38) scale(.5)"/>
+    </g>
+  </g>
+</svg>

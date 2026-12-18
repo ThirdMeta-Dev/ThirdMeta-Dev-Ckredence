@@ -1,0 +1,188 @@
+.ck-deal {
+  color: var(--ink);
+  background: var(--tint);
+  border-radius: var(--panel);
+  overflow: clip;
+}
+.ck-deal-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 64px;
+}
+.ck-deal header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.ck-deal header .label::before { background: currentColor; }
+#main .ck-deal #calls-title {
+  margin-inline: auto;
+  font-size: 64px;
+  line-height: 64px;
+}
+.ck-deal header h2 span { display: block; color: var(--brand); }
+.ck-deal header h2 + p { font-size: 17px; text-wrap: balance; }
+.ck-deal-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 1.4vw, 22px);
+}
+.ck-deal-grid article {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: calc(clamp(220px, 23vw, 330px) + 60px);
+  --radius: clamp(18px, 2vw, 26px);
+}
+.ck-deal-surface {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ck-deal-face {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(20px, 6cqw, 36px);
+  color: var(--ink);
+}
+.ck-current .ck-deal-face h3 {
+  font-size: 28px;
+  line-height: 1.13;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  margin-bottom: 24px;
+}
+.ck-deal-face blockquote {
+  max-width: 35ch;
+  margin-top: auto;
+  text-wrap: pretty;
+  color: #424c5c;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ck-deal .ck-deal-face .ck-link {
+  color: #104f70;
+  margin-top: 16px;
+  font-size: clamp(14px, 3.1cqw, 16px);
+}
+.ck-deal-face a::before { content: ""; position: absolute; inset: 0; }
+.ck-deal-face a:focus-visible { outline-offset: 4px; }
+.ck-deal-bend { display: none; pointer-events: none; }
+
+/* Keep the title and the final grid in the same pinned viewport. */
+.ck-deal[data-pinned] { height: calc(100svh + var(--travel, 260svh)); }
+.ck-deal[data-pinned] .ck-deal-panel {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 0;
+  perspective: max(900px, 110vw);
+}
+.ck-deal[data-pinned] header {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6svh;
+  opacity: calc(1 - var(--exit));
+  translate: 0 calc(-6svh * var(--exit));
+  filter: blur(calc(6px * var(--exit)));
+  pointer-events: none;
+}
+.ck-deal[data-pinned][data-entered] header > div { animation: ck-deal-rise 1.1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ck-deal-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+.ck-deal[data-pinned] .ck-deal-panel::before,
+.ck-deal[data-pinned] .ck-deal-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.ck-deal-panel::before {
+  background: radial-gradient(ellipse 76% 70% at 50% 100%, var(--tint), #99dcff 40%, transparent 98%);
+  opacity: calc(var(--formed) * .42);
+  translate: 0 calc((1 - var(--formed)) * 18svh);
+}
+.ck-deal-panel::after {
+  background:
+    linear-gradient(to top, var(--tint), transparent 23%),
+    radial-gradient(circle 34vmax at var(--gx) var(--gy), #69cfff80, #69cfff30 38%, transparent 70%);
+  opacity: var(--formed);
+}
+.ck-deal[data-pinned] .ck-deal-grid {
+  top: var(--grid-top);
+}
+.ck-deal[data-pinned] article { min-height: calc(clamp(204px, 34svh, 330px) + 60px); }
+.ck-deal-grid, .ck-deal-grid article, .ck-deal-bend, .ck-deal-slice { transform-style: preserve-3d; }
+.ck-deal[data-pinned] article:not([data-state="landed"]) > .ck-deal-surface {
+  opacity: 0;
+  pointer-events: none;
+}
+.ck-deal[data-pinned] [data-state="flying"] .ck-deal-bend,
+.ck-deal-surface::before,
+.ck-deal-surface::after {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@property --ck-deal-hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.ck-deal[data-pinned] .ck-deal-surface {
+  --scroll-fill: var(--fill, 0);
+}
+.ck-deal-surface::before {
+  content: "";
+  z-index: -1;
+  background: var(--community-color);
+  --radius-fill: calc(max(var(--scroll-fill, 0), var(--ck-deal-hover, 0)) * 150%);
+  mask-image: radial-gradient(circle at 100% 0%, black calc(var(--radius-fill) - 40%), transparent var(--radius-fill));
+}
+.ck-deal-grid article > .ck-deal-surface::after {
+  content: "";
+  border: 3px solid white;
+  border-radius: inherit;
+  opacity: var(--ck-deal-hover, 0);
+}
+.ck-deal[data-pinned] article > .ck-deal-surface {
+  transition: --ck-deal-hover .45s ease;
+}
+@media (hover: hover) {
+  .ck-deal-grid article > .ck-deal-surface:hover { --ck-deal-hover: 1; }
+}
+.ck-deal-grid article > .ck-deal-surface:has(:focus-visible) {
+  --ck-deal-hover: 1;
+}
+.ck-deal-slice, .ck-deal-crop { position: absolute; top: 0; height: 100%; }
+/* Crop before 3D compositing. Overlap adjacent slices by one pixel on each side. */
+.ck-deal-crop {
+  left: -1px;
+  width: calc(100% + 2px);
+  padding-inline: 1px;
+  overflow: hidden;
+}
+.ck-deal-crop .ck-deal-surface { height: 100%; }
+.ck-deal-bend .ck-deal-surface::after {
+  content: "";
+  background: linear-gradient(90deg, #040a2655, #040a26);
+  opacity: var(--shade);
+}
+.ck-deal-grid article:nth-child(even) .ck-deal-surface::after { transform: scaleX(-1); }
+@media (max-width: 680px) {
+  .ck-deal-grid { grid-template-columns: minmax(0, 1fr); }
+  .ck-deal[data-pinned] article { min-height: calc(clamp(208px, 62vw, 300px) + 60px); }
+  .ck-deal header h2 + p { font-size: 16px; }
+}

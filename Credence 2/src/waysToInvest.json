@@ -1,0 +1,66 @@
+{
+  "label": "Ways to invest",
+  "heading": "Hand it over, take advice, or do it yourself.",
+  "intro": "Four regulated routes. We'll tell you plainly which one fits, and which doesn't.",
+  "routes": [
+    {
+      "id": "pms",
+      "number": "01",
+      "title": "Portfolio management",
+      "registration": "SEBI-registered PMS",
+      "choice": "“Manage it for me.”",
+      "description": "For you if you'd rather hand over a portfolio and get reports you can read.",
+      "startingPoint": "Minimum",
+      "amount": "₹50 lakh",
+      "feeLabel": "How we're paid",
+      "pendingFee": "Management fee; performance fee on some plans",
+      "action": "See PMS strategies",
+      "pendingReview": "Already with another manager? Ask for a portfolio review",
+      "direct": "Prefer to onboard directly?"
+    },
+    {
+      "id": "advisory",
+      "number": "02",
+      "title": "Investment advice",
+      "registration": "SEBI-registered Investment Adviser",
+      "choice": "“Advise me; I'll decide.”",
+      "description": "For you if you want advice that is not tied to a product.",
+      "startingPoint": "Minimum",
+      "amount": "On the advisory page",
+      "pendingAmount": "₹10 lakh",
+      "feeLabel": "How we're paid",
+      "pendingFee": "Only by your fee",
+      "action": "See advisory models"
+    },
+    {
+      "id": "funds",
+      "number": "03",
+      "title": "Mutual funds",
+      "registration": "AMFI-registered distributor",
+      "choice": "“Help me start, and keep me on track.”",
+      "description": "For you if you want SIPs and goals in one app.",
+      "startingPoint": "SIPs from",
+      "amount": "Small monthly amounts",
+      "pendingAmount": "₹500",
+      "feeLabel": "How we're paid",
+      "pendingFee": "Commission from fund houses",
+      "action": "Start with mutual funds"
+    },
+    {
+      "id": "equity",
+      "number": "04",
+      "title": "Shares and trading",
+      "registration": "Demat, trading and IPOs",
+      "choice": "“I'll do it myself.”",
+      "description": "For you if you trade or invest in shares on your own.",
+      "startingPoint": "Account and fees",
+      "amount": "On the page",
+      "action": "Explore shares and trading"
+    }
+  ],
+  "fit": "Not sure? Find your fit.",
+  "fitDetail": "Three questions. No contact details needed.",
+  "nri": "Living abroad? Start at the NRI desk.",
+  "nriDetail": "NRI rules change which routes you can use.",
+  "pendingNote": "Advice and distribution are separate services. You'll take one or the other, never both from us for the same money."
+}
