@@ -1,6 +1,8 @@
 # Ckredence Wealth homepage V2
 
-Run `npm run dev` and open [the homepage](http://127.0.0.1:3001/). Local previews show L1 and L2 controls above each section that has two versions. The [We hear you section](http://127.0.0.1:3001/#we-hear) also offers L3. Ways to invest uses L1 only. Sections with multiple layouts start on L2 and remember each choice in the current tab. Vercel preview and production URLs on vercel.app use those same defaults and offer layout switches for sections with alternatives, including Evidence L3 and both People L3 and L4. Pending copy, sample reviews and unconfirmed recognitions are local-only. Other hostnames retain the hosted defaults without review controls.
+Run `npm run dev` and open [the homepage](http://127.0.0.1:3001/). Local previews and vercel.app URLs offer layout switches for sections with alternatives. Switching layouts is temporary. Refreshing restores the defaults in `src/Home.jsx`, even in a tab that previously saved other choices. Pending copy, sample reviews and unconfirmed recognitions are local-only. Other hostnames use the same defaults without review controls.
+
+The homepage opens with Hero L2, Key facts L2, We hear you L6, Testimonials L4, Ways to invest L1, Evidence L3, People L4, Since 1987 L3, Recognised by L4, Safety L2, NRI desk L2, Insights L1, FAQs L2, Next steps L1, Existing clients L2 and Footer L3.
 
 The order follows the homepage in `CKW_Home_IA_V2.html`. L1 groups older components by purpose. L2 uses the updated IA. Only the selected version of each section mounts.
 

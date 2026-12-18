@@ -2675,37 +2675,32 @@ const sections = [
   ["footer", "Footer", HouseFooter, null, CompactFooter],
 ];
 
-// Sections without an override keep L2, including the header and NRI desk.
+// Start each page load with the published sequence. Layout switches are temporary.
 const defaultLayouts = {
-  "we-hear": 3,
-  testimonials: 1,
+  header: 2,
+  top: 2,
+  trust: 2,
+  "we-hear": 6,
+  testimonials: 4,
   routes: 1,
   evidence: 3,
   people: 4,
   "since-1987": 3,
   recognition: 4,
+  safety: 2,
+  nri: 2,
   insights: 1,
+  questions: 2,
   "talk-to-us": 1,
-  clients: 4,
+  clients: 2,
+  footer: 3,
 };
 
 function useLayoutSwitch(id, label, layouts, review, hasOriginal = true) {
   // Vercel hosts design comparisons, but unpublished copy stays local.
   const selectable = hasOriginal && (review || (layouts.length > 1 && location.hostname.endsWith(".vercel.app")));
   const [pendingCopy, setPendingCopy] = useState(false);
-  const defaultLayout = defaultLayouts[id] ?? 2;
-  // Start the new flow without restoring selections from the previous review.
-  const key = "ck-home-review:v2:" + id;
-  const [preferredLayout, setLayout] = useState(() => {
-    if (!selectable) return defaultLayout;
-    try {
-      const saved = Number(sessionStorage.getItem(key));
-      return layouts.includes(saved) ? saved : defaultLayout;
-    } catch {
-      return defaultLayout;
-    }
-  });
-  // Fall back to the first available layout when a saved or default layout is retired.
+  const [preferredLayout, setLayout] = useState(defaultLayouts[id] ?? 2);
   const layout = layouts.includes(preferredLayout) ? preferredLayout : layouts[0];
   const controls = selectable && (
     <div className="ck-switch" role="group" aria-label={label}>
@@ -2715,14 +2710,7 @@ function useLayoutSwitch(id, label, layouts, review, hasOriginal = true) {
           key={n}
           disabled={layouts.length === 1}
           aria-pressed={layout === n}
-          onClick={() => {
-            setLayout(n);
-            try {
-              sessionStorage.setItem(key, String(n));
-            } catch {
-              /* Session storage can be disabled. */
-            }
-          }}
+          onClick={() => setLayout(n)}
         >
           L{n}
         </button>
