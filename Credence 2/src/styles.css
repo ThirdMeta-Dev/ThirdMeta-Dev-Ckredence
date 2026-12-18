@@ -1556,6 +1556,8 @@ figure.review-tile::before {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 .review-reel[data-horizontal] .review-reel-track {
+  --tile-width: min(78cqw, 418px);
+  --active-width: min(100cqw, var(--tile-width) + 100px);
   display: flex;
   position: relative;
   inset: auto;
@@ -1567,23 +1569,49 @@ figure.review-tile::before {
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-template-rows: 1fr;
-  grid-auto-columns: min(78cqw, 418px);
+  grid-auto-columns: var(--tile-width);
   padding: 0 var(--gap) 0 0;
 }
 .review-reel[data-horizontal] .review-tile {
+  /* The track moves in equal steps. Split the extra width between neighbours
+     as the selected tile expands, without stretching the text or the gap. */
+  --side: clamp(-1, (var(--slot) - var(--midpoint, 0)) * 2, 1);
+  --shift: calc(var(--side) * (var(--active-width) - 100%) / 2);
+  width: var(--tile-width);
   min-height: 260px;
   padding: 24px;
-  transform: translateX(calc(-50% - var(--gap) / 2));
+  transform: translateX(calc(-50% - var(--gap) / 2 + var(--shift)));
+  background: white;
+  color: var(--ink);
 }
-.review-reel[data-horizontal] .review-tile > img[src$="calls-flight.webp"] { object-position: center 29%; }
+.review-reel[data-horizontal] .review-tile::before,
+.review-reel[data-horizontal] .review-tile blockquote::before { content: none; }
+.review-reel[data-horizontal] .review-tile .review-credit small { color: inherit; }
+.review-reel[data-horizontal] .review-tile-top > span:first-child { background: var(--tint); }
+.review-reel[data-horizontal] .review-tile[data-active] {
+  width: var(--active-width);
+  background: #101b45;
+  color: white;
+}
+.review-reel[data-horizontal] .review-tile[data-active] :is(.review-initials, .review-tile-top > span) {
+  background: #ffffff1a;
+  color: white;
+  border-color: #ffffff80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-reel[data-horizontal] .review-tile {
+    transition: width .36s ease, color .25s ease, background-color .25s ease;
+  }
+}
 .review-reel[data-horizontal] .review-tile-top { margin-bottom: 26px; }
 .review-reel[data-horizontal] .review-tile figcaption { margin-top: 16px; }
 @media (max-width: 580px) {
   .review-reel[data-horizontal] .review-reel-window {
     mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
-  .review-reel[data-horizontal] .review-reel-track > div {
-    grid-auto-columns: min(86cqw, 370px);
+  .review-reel[data-horizontal] .review-reel-track {
+    --tile-width: min(86cqw, 370px);
+    --active-width: min(92cqw, var(--tile-width) + 100px);
   }
   .review-reel[data-horizontal] .review-tile {
     padding: 20px;

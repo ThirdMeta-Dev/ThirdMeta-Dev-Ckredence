@@ -192,15 +192,16 @@ function useReviewAutoplay(stage, position, move) {
 
 const reviewScenes = ["invest-pms", "calls-flight", "calls-meeting", "calls-papers", "invest-advisory", "calls-charts"];
 
-function ReviewTile({ item, index }) {
+function ReviewTile({ item, index, slot, active }) {
   if (!item) {
     // A photograph completes the stagger when the review count is odd.
     return <div className="review-tile" aria-hidden="true"><img src="./media/calls-call.webp" alt="" /></div>;
   }
   const photo = reviewScenes[index % reviewScenes.length];
   return (
-    <figure className="review-tile">
-      <img src={`./media/${photo}.webp`} alt="" />
+    <figure className="review-tile" data-active={active || undefined}
+      style={slot === undefined ? undefined : { "--slot": slot }}>
+      {slot === undefined && <img src={`./media/${photo}.webp`} alt="" />}
       <div className="review-tile-top">
         <span aria-hidden="true">“</span>
         {item.initials && <span className="review-pending">To confirm</span>}
@@ -236,6 +237,7 @@ export function ReviewReel({ preview, layoutControls, horizontal = false }) {
     let frame = 0;
     let last = 0;
     let previous = -1;
+    let previousSlot = -1;
     const autoplay = () => !reading && (horizontal ? !motion.matches : !paused);
 
     function paint(time) {
@@ -265,6 +267,12 @@ export function ReviewReel({ preview, layoutControls, horizontal = false }) {
         ? `translate3d(${offset}%, 0, 0)`
         : `translate3d(0, ${offset}%, 0)`;
       const nearest = Math.round(phase) % count;
+      if (horizontal && Math.floor(phase) !== previousSlot) {
+        // Keep the repeat distance fixed. Make room on each side of the wider
+        // review, including when its visible copy belongs to the next set.
+        previousSlot = Math.floor(phase);
+        row.style.setProperty("--midpoint", count + previousSlot + 0.5);
+      }
       if (!seek && nearest !== previous && nearest < reviews.length) setSelected(nearest);
       previous = nearest;
       frame = seek || autoplay() ? requestAnimationFrame(paint) : 0;
@@ -357,7 +365,17 @@ export function ReviewReel({ preview, layoutControls, horizontal = false }) {
           <div className="review-reel-track" ref={track}>
             {[0, 1, 2].map(copy => (
               <div key={copy} aria-hidden={copy !== 1}>
-                {tiles.map((item, index) => <ReviewTile key={index} item={item} index={index} />)}
+                {tiles.map((item, index) => {
+                  // Only the middle set and the first tile after it cross the
+                  // center. The unexpanded first set keeps long reviews from
+                  // changing the height of the reel on selection.
+                  const canCenter = copy === 1 || (copy === 2 && index === 0);
+                  return (
+                    <ReviewTile key={index} item={item} index={index}
+                      slot={horizontal ? copy * tiles.length + index : undefined}
+                      active={horizontal && canCenter && selected === index} />
+                  );
+                })}
               </div>
             ))}
           </div>
